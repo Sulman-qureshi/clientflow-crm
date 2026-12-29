@@ -1,6 +1,6 @@
 "use strict";
-/* Seeds demo data so the dashboard looks alive on first run.
-   Usage: npm run seed   (creates demo user demo@clientflow.app / demo1234) */
+/* Seeds sample data so the dashboard looks alive on first run.
+   Usage: npm run seed   (creates a test user demo@clientflow.app / demo1234) */
 require("dotenv").config();
 const mongoose = require("mongoose");
 const connectDB = require("./config/db");
@@ -51,7 +51,7 @@ async function seed() {
     { title: "Follow up with Hina Shahid (at risk)", priority: "med", client: clients[4]._id, owner: user._id }
   ]);
 
-  console.log("Demo data seeded. Login: demo@clientflow.app / demo1234");
+  console.log("Sample data seeded. Login: demo@clientflow.app / demo1234");
   await mongoose.disconnect();
 }
 

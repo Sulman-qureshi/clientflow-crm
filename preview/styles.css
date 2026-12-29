@@ -45,7 +45,7 @@ body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Aria
 .topbar{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;flex-wrap:wrap;margin-bottom:20px}
 .topbar h1{font-size:23px;font-weight:760;letter-spacing:-.01em}
 .subtitle{color:var(--muted);margin-top:3px}
-.demo-tag{background:#e9efe9;color:var(--accent-dark);font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:4px;vertical-align:2px}
+.sample-tag{background:#e9efe9;color:var(--accent-dark);font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:4px;vertical-align:2px}
 .topbar-actions{display:flex;gap:10px;align-items:center}
 .search-box{display:flex;align-items:center;gap:7px;background:#fffdf8;border:1px solid var(--line);border-radius:7px;padding:0 12px;height:39px;min-width:248px;box-shadow:var(--shadow)}
 .search-box input{border:0;outline:0;font:inherit;width:100%;background:transparent}
@@ -150,7 +150,7 @@ body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Aria
   .search-box{min-width:0;flex:1}
 }
 
-/* Human, grounded finish: flat surfaces, warm neutrals */
+/* Flat surfaces, warm neutrals */
 .card{box-shadow:0 1px 2px rgba(70,58,40,.05)}
 .nav-item.active{box-shadow:inset 3px 0 0 #c08a3e}
 .topbar h1{font-weight:720}

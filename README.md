@@ -2,7 +2,7 @@
 
 A full-stack CRM dashboard built with the MERN stack (MongoDB, Express, React, Node.js). It tracks clients, a sales pipeline, daily tasks, and revenue — the kind of internal tool a small sales team uses every day.
 
-> **Portfolio demo project.** Built as a demonstration of full-stack development skills. All names, companies, and figures are sample demo data; this was not built for a client.
+> **Portfolio project.** Built as a demonstration of full-stack development skills. All names, companies, and figures are sample data; this was not built for a client.
 
 ![ClientFlow CRM dashboard](docs/screenshot.png)
 
@@ -29,7 +29,7 @@ A full-stack CRM dashboard built with the MERN stack (MongoDB, Express, React, N
 
 ```
 01-mern-clientflow-crm/
-├── preview/                 # Zero-install interactive demo (open index.html)
+├── preview/                 # Zero-install interactive preview (open index.html)
 │   ├── index.html
 │   ├── styles.css
 │   └── app.js
@@ -44,7 +44,7 @@ A full-stack CRM dashboard built with the MERN stack (MongoDB, Express, React, N
         ├── models/          # User, Client, Deal, Task (Mongoose schemas)
         ├── routes/          # auth, clients, deals, tasks, stats
         ├── middleware/      # JWT auth guard, error handling
-        └── seed.js          # Demo data seeder
+        └── seed.js          # Sample data seeder
 ```
 
 ## How to Run
@@ -62,7 +62,7 @@ Requires Node.js 18+ and a running MongoDB (local or Atlas).
 cd server
 cp .env.example .env        # set MONGO_URI and JWT_SECRET
 npm install
-npm run seed                # creates demo user + sample data
+npm run seed                # creates a test user + sample data
 npm run dev                 # http://localhost:5000
 
 # 2. React client (new terminal)
@@ -71,7 +71,7 @@ npm install
 npm run dev                 # http://localhost:5173
 ```
 
-Demo login after seeding: `demo@clientflow.app` / `demo1234`
+Test login after seeding: `demo@clientflow.app` / `demo1234`
 
 ### API overview
 
@@ -89,6 +89,6 @@ Demo login after seeding: `demo@clientflow.app` / `demo1234`
 
 **Name:** ClientFlow CRM Dashboard — MERN Stack (Demo Project)
 
-**Description:** A full-stack CRM dashboard demo built with MongoDB, Express, React, and Node.js, featuring JWT authentication, client management with search and status filters, a sales pipeline view, task tracking, and revenue analytics. Built as a portfolio project to demonstrate REST API design, Mongoose data modelling, and a polished React dashboard UI.
+**Description:** A full-stack CRM dashboard built with MongoDB, Express, React, and Node.js, featuring JWT authentication, client management with search and status filters, a sales pipeline view, task tracking, and revenue analytics. Built as a portfolio project to demonstrate REST API design, Mongoose data modelling, and a polished React dashboard UI.
 
 **Skills:** MERN Stack · React.js · Node.js · Express.js · MongoDB · REST APIs

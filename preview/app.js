@@ -1,5 +1,5 @@
 "use strict";
-/* ClientFlow CRM — interactive demo preview.
+/* ClientFlow CRM — interactive preview.
    In the full MERN build this data comes from the Express REST API
    (see ../server). Here it is local sample data so the preview runs
    by simply opening index.html. */
@@ -160,9 +160,9 @@ $("#exportBtn").addEventListener("click", () => {
     CLIENTS.map((c) => [c.name, c.email, c.company, c.status, c.value].join(",")).join("\n");
   const url = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
   const a = document.createElement("a");
-  a.href = url; a.download = "clientflow-clients-demo.csv"; a.click();
+  a.href = url; a.download = "clientflow-clients.csv"; a.click();
   URL.revokeObjectURL(url);
-  toast("Client list exported as CSV (demo).");
+  toast("Client list exported as CSV.");
 });
 
 const backdrop = $("#modalBackdrop");
@@ -186,7 +186,7 @@ $("#addClientForm").addEventListener("submit", (e) => {
   closeModal();
   e.target.reset();
   renderClients();
-  toast("Client added to the demo list.");
+  toast("Client added to the client list.");
 });
 
 renderClients();
