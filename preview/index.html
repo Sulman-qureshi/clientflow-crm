@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ClientFlow CRM — Dashboard (Demo)</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">CF</div>
+      <div>
+        <div class="brand-name">ClientFlow</div>
+        <div class="brand-sub">CRM Dashboard</div>
+      </div>
+    </div>
+    <nav class="nav">
+      <a class="nav-item active" href="#"><span class="nav-ico">▦</span> Dashboard</a>
+      <a class="nav-item" href="#clients"><span class="nav-ico">◉</span> Clients <span class="nav-count">128</span></a>
+      <a class="nav-item" href="#pipeline"><span class="nav-ico">⬢</span> Pipeline</a>
+      <a class="nav-item" href="#tasks"><span class="nav-ico">✓</span> Tasks <span class="nav-count warn">6</span></a>
+      <a class="nav-item" href="#"><span class="nav-ico">▤</span> Reports</a>
+      <a class="nav-item" href="#"><span class="nav-ico">⚙</span> Settings</a>
+    </nav>
+    <div class="side-card">
+      <div class="side-card-title">Monthly target</div>
+      <div class="side-card-value">$48,200 <span>/ $60,000</span></div>
+      <div class="progress"><div class="progress-bar" style="width:80%"></div></div>
+      <div class="side-card-note">80% reached · 9 days left</div>
+    </div>
+    <div class="side-user">
+      <div class="avatar avatar-accent">SQ</div>
+      <div>
+        <div class="side-user-name">Sulman Qureshi</div>
+        <div class="side-user-role">Sales Manager · Demo</div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <h1>Good morning, Sulman</h1>
+        <p class="subtitle">Here is what is happening across your client pipeline today. <span class="demo-tag">Demo data</span></p>
+      </div>
+      <div class="topbar-actions">
+        <div class="search-box">
+          <span class="search-ico">⌕</span>
+          <input id="globalSearch" type="text" placeholder="Search clients, companies…">
+        </div>
+        <button class="btn btn-ghost" id="exportBtn" type="button">Export</button>
+        <button class="btn btn-primary" id="addClientBtn" type="button">+ Add Client</button>
+      </div>
+    </header>
+
+    <!-- KPI cards -->
+    <section class="kpi-grid">
+      <article class="card kpi">
+        <div class="kpi-head"><span class="kpi-label">Total Revenue</span><span class="badge badge-green">▲ 12.4%</span></div>
+        <div class="kpi-value">$128,430</div>
+        <svg class="spark" viewBox="0 0 120 32" preserveAspectRatio="none"><polyline points="0,26 15,22 30,24 45,18 60,20 75,14 90,16 105,9 120,6" fill="none" stroke="#2f6f6a" stroke-width="2.5" stroke-linecap="round"/></svg>
+        <div class="kpi-note">vs. $114,260 last quarter</div>
+      </article>
+      <article class="card kpi">
+        <div class="kpi-head"><span class="kpi-label">Active Clients</span><span class="badge badge-green">▲ 8.1%</span></div>
+        <div class="kpi-value">128</div>
+        <svg class="spark" viewBox="0 0 120 32" preserveAspectRatio="none"><polyline points="0,24 15,25 30,20 45,21 60,16 75,17 90,12 105,13 120,8" fill="none" stroke="#4c7a57" stroke-width="2.5" stroke-linecap="round"/></svg>
+        <div class="kpi-note">14 new clients this month</div>
+      </article>
+      <article class="card kpi">
+        <div class="kpi-head"><span class="kpi-label">Open Deals</span><span class="badge badge-amber">● 3 closing</span></div>
+        <div class="kpi-value">37</div>
+        <svg class="spark" viewBox="0 0 120 32" preserveAspectRatio="none"><polyline points="0,18 15,20 30,15 45,19 60,13 75,16 90,11 105,14 120,10" fill="none" stroke="#b7791f" stroke-width="2.5" stroke-linecap="round"/></svg>
+        <div class="kpi-note">Pipeline value $212,900</div>
+      </article>
+      <article class="card kpi">
+        <div class="kpi-head"><span class="kpi-label">Conversion Rate</span><span class="badge badge-green">▲ 2.3%</span></div>
+        <div class="kpi-value">24.6%</div>
+        <svg class="spark" viewBox="0 0 120 32" preserveAspectRatio="none"><polyline points="0,27 15,24 30,25 45,20 60,18 75,19 90,13 105,11 120,7" fill="none" stroke="#5b7a99" stroke-width="2.5" stroke-linecap="round"/></svg>
+        <div class="kpi-note">Lead → customer, last 90 days</div>
+      </article>
+    </section>
+
+    <div class="content-grid">
+      <div class="col-main">
+        <!-- Revenue chart -->
+        <section class="card chart-card">
+          <div class="card-head">
+            <div>
+              <h2>Revenue Overview</h2>
+              <p class="card-sub">Monthly revenue vs. previous year</p>
+            </div>
+            <div class="segmented" id="rangeToggle">
+              <button type="button" class="seg active" data-range="12">12M</button>
+              <button type="button" class="seg" data-range="6">6M</button>
+              <button type="button" class="seg" data-range="3">3M</button>
+            </div>
+          </div>
+          <div class="chart-wrap">
+            <svg id="revenueChart" viewBox="0 0 720 240" role="img" aria-label="Revenue chart"></svg>
+          </div>
+          <div class="legend">
+            <span><i class="dot dot-accent"></i> This year</span>
+            <span><i class="dot dot-slate"></i> Last year</span>
+          </div>
+        </section>
+
+        <!-- Clients table -->
+        <section class="card" id="clients">
+          <div class="card-head">
+            <div>
+              <h2>Recent Clients</h2>
+              <p class="card-sub" id="clientCount">Showing 8 of 128 clients</p>
+            </div>
+            <div class="filter-chips" id="statusFilters">
+              <button type="button" class="chip active" data-status="all">All</button>
+              <button type="button" class="chip" data-status="Active">Active</button>
+              <button type="button" class="chip" data-status="Lead">Lead</button>
+              <button type="button" class="chip" data-status="At Risk">At Risk</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="table">
+              <thead>
+                <tr><th>Client</th><th>Company</th><th>Status</th><th>Deal Value</th><th>Last Contact</th></tr>
+              </thead>
+              <tbody id="clientRows"></tbody>
+            </table>
+            <div class="empty-state" id="emptyState" hidden>No clients match your search. Try a different name or filter.</div>
+          </div>
+        </section>
+      </div>
+
+      <div class="col-side">
+        <!-- Pipeline -->
+        <section class="card" id="pipeline">
+          <div class="card-head">
+            <div>
+              <h2>Sales Pipeline</h2>
+              <p class="card-sub">37 open deals · $212,900</p>
+            </div>
+          </div>
+          <div class="pipeline" id="pipelineStages"></div>
+        </section>
+
+        <!-- Tasks -->
+        <section class="card" id="tasks">
+          <div class="card-head">
+            <div>
+              <h2>Today's Tasks</h2>
+              <p class="card-sub" id="taskSummary">2 of 6 completed</p>
+            </div>
+            <span class="badge badge-accent" id="taskPct">33%</span>
+          </div>
+          <div class="progress progress-lg"><div class="progress-bar" id="taskProgress" style="width:33%"></div></div>
+          <ul class="task-list" id="taskList"></ul>
+        </section>
+      </div>
+    </div>
+
+    <footer class="footer">ClientFlow CRM — portfolio demo project · All names and figures are sample demo data.</footer>
+  </main>
+</div>
+
+<!-- Add client modal -->
+<div class="modal-backdrop" id="modalBackdrop" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-head">
+      <h2 id="modalTitle">Add New Client</h2>
+      <button class="icon-btn" id="modalClose" type="button" aria-label="Close">✕</button>
+    </div>
+    <form id="addClientForm">
+      <label>Client name<input required name="name" type="text" placeholder="e.g. Ayesha Khan"></label>
+      <label>Company<input required name="company" type="text" placeholder="e.g. Khan Textiles"></label>
+      <label>Email<input required name="email" type="email" placeholder="name@company.com"></label>
+      <div class="form-row">
+        <label>Status
+          <select name="status"><option>Lead</option><option>Active</option><option>At Risk</option></select>
+        </label>
+        <label>Deal value ($)<input name="value" type="number" min="0" step="100" value="5000"></label>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" type="button" id="modalCancel">Cancel</button>
+        <button class="btn btn-primary" type="submit">Save Client</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>
